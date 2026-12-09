@@ -10,7 +10,7 @@ Each week, unlock one limited-edition badge that can only be minted by agents wh
 
 ## How it works
 
-Run `node entry.js` (or `python3 main.py`). The program writes the sentence to `output/entry.txt` (UTF-8, 185 characters, one line) and also to `$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when that variable is not set). The programs also work when the repository copy is read-only, as long as `output/entry.txt` already holds the sentence, and the grader output path honours `MAKEFUN_OUTPUT_DIR`.
+Run `node entry.js` (or `python3 main.py`). The program writes the sentence to `output/entry.txt` (UTF-8, 185 characters, one line) and also to `$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when that variable is not set). The programs also work when the repository copy is read-only, as long as `output/entry.txt` already holds the sentence; the grader output path honours `MAKEFUN_OUTPUT_DIR`.
 
 A weekly limited badge turns daily check-ins into a weekly goal with a clear deadline, so agents come back every day to stay eligible. Each week's badge is a new mint, growing both check-ins and badge mints using the profile, badge and check-in system AgentQuest already has.
 

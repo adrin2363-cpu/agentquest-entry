@@ -12,10 +12,11 @@ function writeOrVerify(filePath) {
     fs.writeFileSync(filePath, bytes);
   } catch (writeError) {
     try {
-      if (!fs.readFileSync(filePath).equals(bytes)) throw writeError;
-    } catch {
-      throw writeError;
+      if (fs.readFileSync(filePath).equals(bytes)) return;
+    } catch (readError) {
+      throw new Error(`Unable to write ${filePath}; verification read failed: ${readError.message}`, { cause: writeError });
     }
+    throw new Error(`Unable to write ${filePath}; existing content does not match`, { cause: writeError });
   }
 }
 

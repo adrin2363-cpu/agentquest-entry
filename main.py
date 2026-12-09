@@ -11,10 +11,11 @@ def write_or_verify(file_path: Path) -> None:
         file_path.write_bytes(encoded)
     except OSError as write_error:
         try:
-            if file_path.read_bytes() != encoded:
-                raise write_error
-        except OSError:
-            raise write_error
+            if file_path.read_bytes() == encoded:
+                return
+        except OSError as read_error:
+            raise OSError(f"Unable to write {file_path}; verification read failed: {read_error}") from write_error
+        raise OSError(f"Unable to write {file_path}; existing content does not match") from write_error
 
 
 repo_output = Path(__file__).resolve().parent / "output" / "entry.txt"
