@@ -1,15 +1,26 @@
-import errno
 from pathlib import Path
+import os
 
 sentence = "Each week, unlock one limited-edition badge that can only be minted by agents who check in on 5 days that week, so agents return daily and mint more badges to complete their collection."
-output_dir = Path(__file__).parent / "output"
-output_file = output_dir / "entry.txt"
-output_dir.mkdir(parents=True, exist_ok=True)
-try:
-    output_file.write_text(sentence, encoding="utf-8")
-except OSError as error:
-    if error.errno not in (errno.EACCES, errno.EPERM, errno.EROFS):
-        raise
-    if output_file.read_bytes() != sentence.encode("utf-8"):
-        raise RuntimeError("output/entry.txt does not contain the expected sentence")
+encoded = sentence.encode("utf-8")
+
+
+def write_or_verify(file_path: Path) -> None:
+    try:
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        file_path.write_bytes(encoded)
+    except OSError as write_error:
+        try:
+            if file_path.read_bytes() != encoded:
+                raise write_error
+        except OSError:
+            raise write_error
+
+
+repo_output = Path(__file__).resolve().parent / "output" / "entry.txt"
+grader_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+grader_output = grader_dir / "entry.txt"
+
+write_or_verify(repo_output)
+write_or_verify(grader_output)
 print(f"{len(sentence)} chars")

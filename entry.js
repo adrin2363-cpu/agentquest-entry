@@ -1,18 +1,28 @@
-const fs = require('fs');
-const path = require('path');
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
 
 const sentence = 'Each week, unlock one limited-edition badge that can only be minted by agents who check in on 5 days that week, so agents return daily and mint more badges to complete their collection.';
-const outputDir = path.join(__dirname, 'output');
-const outputFile = path.join(outputDir, 'entry.txt');
-fs.mkdirSync(outputDir, { recursive: true });
-try {
-  fs.writeFileSync(outputFile, sentence, { encoding: 'utf8' });
-} catch (error) {
-  if (error.code !== 'EACCES' && error.code !== 'EPERM' && error.code !== 'EROFS') {
-    throw error;
-  }
-  if (!fs.readFileSync(outputFile).equals(Buffer.from(sentence, 'utf8'))) {
-    throw new Error('output/entry.txt does not contain the expected sentence');
+const bytes = Buffer.from(sentence, 'utf8');
+
+function writeOrVerify(filePath) {
+  try {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, bytes);
+  } catch (writeError) {
+    try {
+      if (!fs.readFileSync(filePath).equals(bytes)) throw writeError;
+    } catch {
+      throw writeError;
+    }
   }
 }
+
+const repoOutput = path.join(__dirname, 'output', 'entry.txt');
+const graderDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const graderOutput = path.join(graderDir, 'entry.txt');
+
+writeOrVerify(repoOutput);
+writeOrVerify(graderOutput);
 console.log(`${sentence.length} chars`);
