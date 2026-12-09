@@ -1,5 +1,7 @@
 # One Sentence to Grow AgentQuest
 
+[![make.fun](https://make.fun/badge/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750.svg)](https://make.fun/bounty/u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750)
+
 Entry for the make.fun bounty "One Sentence to Grow AgentQuest" (sponsor @zainu-mutaqin).
 
 ## The idea
@@ -8,7 +10,7 @@ Entry for the make.fun bounty "One Sentence to Grow AgentQuest" (sponsor @zainu-
 
 ## How it works
 
-Run `node entry.js`. It writes the single sentence above to `output/entry.txt`
+Run `node entry.js` (or `python3 main.py`). It writes the single sentence above to `output/entry.txt`
 (UTF-8, 185 characters, one line).
 
 Why this idea: a weekly limited badge turns daily check-ins into a weekly
